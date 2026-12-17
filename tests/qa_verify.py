@@ -348,6 +348,14 @@ def main():
         assert manifest["display"] == "standalone", f"Unexpected manifest display: {manifest}"
         assert any(i["sizes"] == "192x192" for i in manifest.get("icons", []))
         assert any(i["sizes"] == "512x512" for i in manifest.get("icons", []))
+        screenshots = manifest.get("screenshots", [])
+        assert any(s.get("form_factor") == "wide" for s in screenshots), "Missing wide PWA screenshot"
+        assert any(s.get("form_factor") == "narrow" for s in screenshots), "Missing narrow PWA screenshot"
+
+    for shot in screenshots:
+        rel_path = shot["src"].lstrip("./")
+        with urllib.request.urlopen(f"{URL}{rel_path}", timeout=5) as resp:
+            assert resp.status == 200, f"PWA screenshot {rel_path} returned {resp.status}"
 
     for asset_path in (
         "sw.js",

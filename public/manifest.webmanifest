@@ -37,5 +37,42 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/desktop-step3-3d-view.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Spatial 3D optical seat sightline preview across 51 HK cinemas"
+    },
+    {
+      "src": "./screenshots/desktop-step1-picker.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Pick now-showing or upcoming movies and filter 267 HK houses"
+    },
+    {
+      "src": "./screenshots/desktop-step2-seatmap.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Interactive seat map with row elevation and sightline zones"
+    },
+    {
+      "src": "./screenshots/mobile-step3-pwa.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Mobile spatial 3D seat viewfinder with row scrubber"
+    },
+    {
+      "src": "./screenshots/mobile-step1-picker.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Mobile movie and HK cinema picker"
+    }
   ]
 }
