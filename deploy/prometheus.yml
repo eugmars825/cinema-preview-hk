@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: hk-cinema-view-nginx
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - hk-cinema-view-web:8080
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: hk-cinema-view

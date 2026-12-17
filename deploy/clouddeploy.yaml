@@ -1,0 +1,36 @@
+apiVersion: deploy.cloud.google.com/v1
+kind: DeliveryPipeline
+metadata:
+  name: hk-cinema-view-pipeline
+description: Canary-to-stable rollout pipeline for HK Cinema 3D View (asia-east2)
+serialPipeline:
+  stages:
+    - targetId: canary
+      profiles: ["canary"]
+      strategy:
+        canary:
+          runtimeConfig:
+            cloudRun:
+              automaticTrafficControl: true
+          canaryDeployment:
+            percentages: [10, 50]
+            verify: true
+    - targetId: production
+      profiles: ["production"]
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: canary
+description: Canary Cloud Run target (10% -> 50% traffic)
+run:
+  location: projects/hk-cinema-view-project/locations/asia-east2
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: production
+description: Production Cloud Run target (100% traffic)
+requireApproval: true
+run:
+  location: projects/hk-cinema-view-project/locations/asia-east2

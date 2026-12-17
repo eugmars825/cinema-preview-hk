@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.neon-crew/
+.env*
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.DS_Store

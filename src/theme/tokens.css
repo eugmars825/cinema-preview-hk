@@ -1,0 +1,110 @@
+/* Spatial Vision Pro Cinema Design Tokens : CSS Custom Properties */
+:root {
+  /* Warm Cinema Smoked-Glass Spatial Surfaces */
+  --rl-color-band: #7C2D12;
+  --rl-color-band-deep: #4A1B0C;
+  --rl-color-band-deep-hover: #381409;
+  --rl-color-stage: #05060A;
+  --rl-color-panel: rgba(255, 232, 208, 0.085);
+  --rl-color-panel-hi: rgba(255, 220, 188, 0.14);
+  --rl-color-panel-hover: rgba(255, 218, 180, 0.20);
+  --vp-glass-window: rgba(38, 33, 30, 0.58);
+  --vp-glass-ornament: rgba(44, 38, 34, 0.60);
+  --vp-glass-footer: rgba(24, 20, 18, 0.48);
+  --vp-glass-tile: rgba(255, 232, 208, 0.085);
+  --vp-glass-tile-hover: rgba(255, 218, 180, 0.16);
+  --vp-cta-bg: #F59E42;
+  --vp-cta-ink: #170C05;
+  --rl-surface-float: rgba(38, 33, 30, 0.58);
+  --rl-surface-float-pill: rgba(44, 38, 34, 0.60);
+  --rl-surface-sheet: rgba(36, 31, 28, 0.66);
+  --rl-surface-glass: rgba(38, 33, 30, 0.50);
+  --rl-surface-glass-strong: rgba(36, 31, 28, 0.66);
+  --rl-surface-glass-card: rgba(255, 232, 208, 0.085);
+  --rl-glass-rim: transparent;
+  --rl-specular-edge: inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
+  --rl-eye-row-band: rgba(255, 178, 84, 0.12);
+  --rl-rust-tint: rgba(255, 180, 84, 0.16);
+  --rl-vignette-top: linear-gradient(180deg, rgba(5, 6, 10, 0.58) 0%, rgba(5, 6, 10, 0) 100%);
+  --rl-vignette-bottom: linear-gradient(0deg, rgba(5, 6, 10, 0.68) 0%, rgba(5, 6, 10, 0) 100%);
+  --rl-cinema-vignette: radial-gradient(ellipse at 50% 48%, rgba(5, 6, 10, 0) 56%, rgba(4, 5, 10, 0.46) 100%);
+  --rl-lobby-backdrop: linear-gradient(180deg, rgba(5, 6, 10, 0.12) 0%, rgba(5, 6, 10, 0.28) 45%, rgba(5, 6, 10, 0.52) 100%);
+  --rl-book-backdrop: radial-gradient(ellipse at 50% 40%, rgba(5, 6, 10, 0.14) 0%, rgba(5, 6, 10, 0.48) 100%);
+  --rl-ar-tick: rgba(255, 255, 255, 0.28);
+  --rl-color-scrim: rgba(4, 6, 12, 0.38);
+  --rl-color-scrim-strong: rgba(4, 6, 12, 0.56);
+  --rl-color-hairline: rgba(255, 255, 255, 0.10);
+  --rl-hairline-subtle: rgba(255, 255, 255, 0.08);
+  --rl-hairline-hover: rgba(255, 255, 255, 0.16);
+  --rl-color-hairline-strong: rgba(255, 255, 255, 0.22);
+  --rl-color-border-control: transparent;
+  --rl-color-scroll-thumb: rgba(255, 255, 255, 0.22);
+
+  /* Signal Colors */
+  --rl-signal-vermilion: #FF453A;
+  --rl-signal-vermilion-hover: #FF6961;
+  --rl-signal-vermilion-active: #E0352B;
+  --rl-signal-vermilion-tint: rgba(255, 69, 58, 0.18);
+
+  --rl-signal-amber: #FFB454;
+  --rl-signal-amber-hover: #FFC97A;
+  --rl-signal-amber-tint: rgba(255, 174, 78, 0.22);
+
+  --rl-signal-lime: #30D158;
+  --rl-signal-lime-hover: #43DF6A;
+  --rl-signal-lime-tint: rgba(48, 209, 88, 0.18);
+
+  /* Text */
+  --rl-text-ink: #FFFFFF;
+  --rl-text-inverse: #09090B;
+  --rl-text-secondary: rgba(255, 255, 255, 0.78);
+  --rl-text-meta: rgba(235, 235, 245, 0.56);
+  --rl-text-tertiary-decor: rgba(235, 235, 245, 0.34);
+
+  /* Borderless Auditorium Seat Semantics */
+  --rl-seat-regular: rgba(255, 236, 216, 0.14);
+  --rl-seat-regular-border: transparent;
+  --rl-seat-selected: #FFB85C;
+  --rl-seat-couple: rgba(244, 114, 182, 0.28);
+  --rl-seat-couple-border: transparent;
+  --rl-seat-wheelchair: rgba(90, 200, 250, 0.24);
+  --rl-seat-wheelchair-ink: #BAE6FD;
+  --rl-seat-reserved: rgba(255, 255, 255, 0.04);
+  --rl-seat-reserved-border: transparent;
+
+  /* Typography */
+  --rl-font-rounded: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
+
+  /* Radii */
+  --rl-radius-stage: 0px;
+  --rl-radius-clip: 10px;
+  --rl-radius-thumb: 12px;
+  --rl-radius-tile: 20px;
+  --rl-radius-featured: 32px;
+  --rl-radius-card: 28px;
+  --rl-radius-capsule: 9999px;
+
+  /* Spacing & Layout */
+  --rl-space-margin: 16px;
+  --rl-space-text-margin: 20px;
+  --rl-space-band-top: 40px;
+  --rl-space-band-bottom: 52px;
+  --rl-space-straddle-offset: 26px;
+  --rl-space-straddle-clearance: 46px;
+  --rl-space-capsule-height: 56px;
+  --rl-space-capsule-width: 168px;
+  --rl-space-key-size: 50px;
+  --rl-space-card-padding: 18px;
+  --rl-space-card-gap: 14px;
+  --rl-space-tile-gap: 10px;
+  --rl-space-rail-width: 60px;
+  --rl-space-rail-gap: 18px;
+
+  /* Shadows */
+  --rl-shadow-capsule-vermilion: 0 8px 24px rgba(255, 255, 255, 0.18);
+  --rl-shadow-round-key: 0 4px 10px rgba(0, 0, 0, 0.35);
+  --rl-shadow-slider-thumb: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --rl-shadow-rail-text: 0 1px 4px rgba(0, 0, 0, 0.85);
+  --rl-shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.40);
+  --rl-shadow-sheet: 0 28px 68px rgba(0, 0, 0, 0.48);
+}

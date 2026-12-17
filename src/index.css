@@ -1,0 +1,302 @@
+@import "tailwindcss";
+@import "./theme/tokens.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--rl-color-stage);
+    color: var(--rl-text-ink);
+    font-family: var(--rl-font-rounded);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Required pointer cursor on enabled interactive controls, not-allowed on disabled */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rl-signal-amber);
+    outline-offset: 2px;
+  }
+}
+
+/* Apple Vision Pro SF Pro Type Scale */
+.rl-type-figure {
+  font-size: clamp(38px, 10.5vw, 50px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rl-type-display {
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.rl-type-caption-burn {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.rl-type-card-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.rl-type-capsule {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rl-type-band-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rl-type-row-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.rl-type-body {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.rl-type-chip {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rl-type-meta {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.rl-type-caps {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.rl-type-rail-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.rl-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Press & Gaze-Lift Interactions */
+.rl-press {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, opacity 150ms ease;
+}
+
+.rl-press:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.96);
+}
+
+.vp-gaze {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, box-shadow 180ms ease;
+}
+
+.vp-gaze:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--vp-glass-tile-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* Apple Vision Pro Zero-Border Frosted Spatial Glass Surfaces (<= 2 layers simultaneously) */
+.vp-glass-window {
+  background: var(--vp-glass-window);
+  backdrop-filter: blur(34px) saturate(185%);
+  -webkit-backdrop-filter: blur(34px) saturate(185%);
+  border: none;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.24), 0 28px 68px rgba(0, 0, 0, 0.48);
+}
+
+.vp-glass-ornament {
+  background: var(--vp-glass-ornament);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: none;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.22), 0 14px 36px rgba(0, 0, 0, 0.40);
+}
+
+.vp-window-bar {
+  width: 108px;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.rl-float-surface {
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+}
+
+.rl-glass-rim {
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.22), 0 24px 56px rgba(0, 0, 0, 0.45);
+}
+
+.rl-specular {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Perforated physical cinema ticket notches along tear divider */
+.rl-ticket-seam {
+  position: relative;
+}
+.rl-ticket-seam::before,
+.rl-ticket-seam::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: rgba(5, 6, 10, 0.72);
+  transform: translateY(-50%);
+}
+.rl-ticket-seam::before {
+  left: -9px;
+}
+.rl-ticket-seam::after {
+  right: -9px;
+}
+
+/* Custom Range Scrubber in visionOS White Glass Style (44px touch target height) */
+input[type="range"].rl-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 44px;
+}
+
+input[type="range"].rl-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 224, 190, 0.24);
+  border: none;
+}
+
+input[type="range"].rl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FFCA7A;
+  border: none;
+  margin-top: -6.5px;
+  box-shadow: 0 2px 12px rgba(235, 123, 53, 0.50);
+  transition: transform 120ms ease-out;
+}
+
+input[type="range"].rl-slider:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+input[type="range"].rl-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 224, 190, 0.24);
+  border: none;
+}
+
+input[type="range"].rl-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FFCA7A;
+  border: none;
+  box-shadow: 0 2px 12px rgba(235, 123, 53, 0.50);
+}
+
+/* Scrollbar hiding for clean edge-bleeding swatches */
+.rl-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.rl-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom dark scrollbar inside stage */
+.rl-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rl-color-scroll-thumb) transparent;
+}
+.rl-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.rl-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rl-scroll::-webkit-scrollbar-thumb {
+  background: var(--rl-color-scroll-thumb);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,29 @@
+groups:
+  - name: hk-cinema-view-slo
+    rules:
+      - alert: HighHttpP95Latency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job="hk-cinema-view-nginx"}[5m])) by (le)) > 0.300
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "HK Cinema View p95 latency exceeded 300ms"
+          description: "Observed 95th percentile response time > 300ms over 5 minutes."
+
+      - alert: HighHttp5xxRate
+        expr: (sum(rate(http_requests_total{job="hk-cinema-view-nginx",status=~"5.."}[5m])) / clamp_min(sum(rate(http_requests_total{job="hk-cinema-view-nginx"}[5m])), 1)) > 0.01
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HK Cinema View 5xx error rate > 1%"
+          description: "Static asset or SPA shell serving 5xx errors above 1% threshold."
+
+      - alert: FrontendHealthDown
+        expr: up{job="hk-cinema-view-nginx"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HK Cinema View frontend target unreachable"
+          description: "Health scrape target down for > 1 minute."

@@ -1,0 +1,41 @@
+{
+  "id": "./",
+  "name": "Cinema Preview HK",
+  "short_name": "Cinema HK",
+  "description": "Hong Kong 3D cinema seat sightline, ergonomic fit, and movie trailer preview across 51 HK venues and 267 houses.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05060A",
+  "theme_color": "#05060A",
+  "lang": "zh-HK",
+  "dir": "ltr",
+  "categories": ["entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

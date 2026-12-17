@@ -1,0 +1,25 @@
+apiVersion: skaffold/v4beta11
+kind: Config
+metadata:
+  name: hk-cinema-view
+build:
+  artifacts:
+    - image: hk-cinema-view-web
+      context: ..
+      docker:
+        dockerfile: deploy/Dockerfile
+  local:
+    push: false
+deploy:
+  cloudrun:
+    projectid: hk-cinema-view-project
+    region: asia-east2
+manifests:
+  rawYaml:
+    - deploy/clouddeploy.yaml
+profiles:
+  - name: canary
+    deploy:
+      cloudrun:
+        projectid: hk-cinema-view-project
+        region: asia-east2
