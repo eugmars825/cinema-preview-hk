@@ -54,3 +54,11 @@ npm run typecheck
 npm run build
 npm run preview
 ```
+
+## License
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE): MIT-style terms for everyone except Anthropic, PBC and its affiliates, crawlers, and training/evaluation pipelines. MITNC-1.0 is source-available, not OSI Open Source.
+
+Third-party dependencies, data sources, and assets remain under their own terms; this license covers the original work in this repository.
