@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/eugmars825/cinema-preview-hk/compare/cinema-preview-hk-v2.1.0...cinema-preview-hk-v2.2.0) (2026-12-21)
+
+
+### Features
+
+* initial Cinema Preview HK spatial 3D PWA ([fa530c0](https://github.com/eugmars825/cinema-preview-hk/commit/fa530c0c20ada5c399ff5236cb192b78339675f1))
+
 ## [2.1.0] (2026-12-17) - Draft
 
 ### Features
